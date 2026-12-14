@@ -75,5 +75,5 @@ Slice a simple 20 mm+ tall test cube with the preset, **File → Export → Expo
 - Each wipe adds some seconds per 3 mm; on tall prints that adds up.
 
 ## Troubleshooting
-- **Advance toggle won't switch on:** in Bambu Studio's source, the toggle is disabled when the app is in *Develop mode* (Preferences). Develop mode already shows all settings, so Time lapse G-code should still be visible. Not confirmed on the owner's machine.
+- **Advance toggle won't switch on:** Bambu Studio disables it while *Develop mode* is on (Preferences). Turn Develop mode off and the toggle works. Confirmed on the owner's machine 2026-12-14.
 - **No wipes in the sliced G-code:** `farthest_point_timelapse` is missing or `1`, the print is By object / Spiral vase, or the snippet was pasted inside Bambu's `M622 … M623` block instead of after `; SKIPPABLE_END`.
