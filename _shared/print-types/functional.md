@@ -5,7 +5,7 @@ summary: Strength-first settings and design rules for load-bearing parts; includ
 status: draft
 priorities: [strength, fit, durability]
 sources:
-  - Owner's prints 2026-12 (see 02_log-result/output/2026-12-13-shovel-handle-v2, 2026-12-10-ammo-box-9mm-v21)
+  - Owner's prints 2026-11/12 (see 02_log-result/output/2026-12-13-shovel-handle-v2, 2026-12-10-ammo-box-9mm-v21)
   - Design reviews of owner's OpenSCAD parts (shovel handle, holster, MOLLE tourniquet holder), 2026-12
   - General knowledge (PETG strength figures are typical datasheet values, not measured)
 last_reviewed: 2026-12-14
@@ -17,7 +17,7 @@ last_reviewed: 2026-12-14
 The part carries load, gets clamped or screwed, or must fit something real: brackets, clamps, holders, holsters, handles, mounts, boxes with moving parts.
 
 ## Nozzle choice
-- **0.6 mm** for big, chunky parts (faster, stronger layer bonding). Owner's 9mm ammo box worked well at 0.6 / 0.3 mm.
+- **0.6 mm** for big, chunky parts (faster, stronger layer bonding). Owner's 9mm ammo box worked well at 0.6 HF / 0.3 mm, 2 walls, 15 % infill.
 - **0.4 mm** when the part has fine features: small gaps (≈1.2 mm), small holes, teeth/serrations under ~2 mm, text.
 
 ## Key settings
@@ -44,7 +44,10 @@ Don't let **Auto orient** move a part that was designed in its print orientation
 - **Check for floating parts.** A slicer warning "Floating object part" means a feature starts in mid-air (seen on a MOLLE holder whose leg began 8 mm above the bed).
 - **Round or chamfer edges you touch.** Sharp edges on a grip were painful without gloves.
 - **Layer lines are the weak direction.** Orient so the main load runs along the layers, not across them. Inter-layer strength of PETG is roughly half of in-layer.
-- **Test piece first.** Print a small section with the critical fit (a ring, one hole row, the top of a holster) before a multi-hour print.
+- **Test piece first.** Print a small section with the critical fit (a ring, one hole row, the top of a holster) before a multi-hour print. For boxes, the Cut tool can slice off a ~3 mm frame of the base to test the fit in ~10 min.
+- **Load-bearing faces must not be bridges.** Check which faces point down in the print orientation.
+- **Walls in whole line widths, features ≥ 2 line widths.** Details and latch rules: [`snap-fits-and-latches.md`](snap-fits-and-latches.md).
+- **Thin-walled parts: add walls, not infill.** For hidden parts, per-object speed-ups: [`../printer/bambu-studio-settings-map.md`](../printer/bambu-studio-settings-map.md).
 
 ## Fasteners
 - **Don't print bolts that get tightened.** The owner's printed ~M8–M14 bolts (printed upright, head down) **all snapped at the head/thread junction** while tightening: that junction is a layer line plus a stress concentration, and plastic-on-plastic thread friction eats most of the torque. Use steel bolts.
@@ -57,8 +60,8 @@ Don't let **Auto orient** move a part that was designed in its print orientation
 - **Check screw length** so the tip doesn't poke into a cavity or stop parts seating.
 
 ## Material notes
-- **PETG** for outdoor, cold or impact use; PLA turns brittle in cold.
+- **PETG** for outdoor, cold or impact use and anything that flexes; PLA turns brittle in cold and clips crack over time.
 - **PETG softens in a hot car** (glass transition ~80 °C, deforms earlier under load). Don't leave PETG holders in the sun.
 
 ## Common pitfalls
-Stringing in small holes (trim after printing), elephant foot on tight fits, sagging bridges (see above). Troubleshooting files to come in build step 3.
+Stringing in small holes (trim after printing), elephant foot on tight fits, sagging bridges (see above). PETG on the nozzle: [`../troubleshooting/petg-sticks-to-nozzle.md`](../troubleshooting/petg-sticks-to-nozzle.md). More troubleshooting files in build step 3.

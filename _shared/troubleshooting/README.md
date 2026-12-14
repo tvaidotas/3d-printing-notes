@@ -7,5 +7,5 @@ Planned (build step 3): stringing, warping, bed adhesion, first layer, under/ove
 <!-- BEGIN GENERATED: run `python3 _tools/build_indexes.py`, do not edit by hand -->
 | File | Status | Summary | Symptoms |
 |---|---|---|---|
-| _none yet_ | | | |
+| [`petg-sticks-to-nozzle.md`](petg-sticks-to-nozzle.md) | draft | Blobs on the nozzle, dragging over walls; how to clean safely and prevent it | "plastic stuck on nozzle", "blob on hotend", "nozzle drags on print", "burnt bits on print", "string at start of print" |
 <!-- END GENERATED -->

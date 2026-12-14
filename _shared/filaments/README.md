@@ -8,6 +8,7 @@ Add a material in stage 03 by copying [`_templates/filament.md`](../../_template
 | File | Status | Summary |
 |---|---|---|
 | [`inventory.md`](inventory.md) | draft | Spools the owner currently has |
-| [`petg.md`](petg.md) | stub | Main material; tougher and more heat resistant than PLA, strings easily |
+| [`petg-cf.md`](petg-cf.md) | draft | Matte, stiffer PETG; abrasive; start-of-print wipe leaves a string on a cold nozzle |
+| [`petg.md`](petg.md) | draft | Main material; tougher and more heat resistant than PLA; sticks to the nozzle, needs drying and Z hop |
 | [`pla.md`](pla.md) | stub | Main material; easy, rigid, low heat resistance |
 <!-- END GENERATED -->

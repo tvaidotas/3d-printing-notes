@@ -6,4 +6,5 @@ Filament-agnostic: combine with a filament file and a nozzle. Planned (build ste
 | File | Status | Summary |
 |---|---|---|
 | [`functional.md`](functional.md) | draft | Strength-first settings and design rules for load-bearing parts; includes owner's real failures |
+| [`snap-fits-and-latches.md`](snap-fits-and-latches.md) | verified | Design and test rules for printed latches, flex arms and springs; lessons from 21 versions of a drawer box |
 <!-- END GENERATED -->
