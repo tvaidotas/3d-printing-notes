@@ -1,0 +1,19 @@
+{
+    "farthest_point_timelapse": "0",
+    "from": "User",
+    "inherits": "Bambu Lab P2S 0.6 nozzle",
+    "name": "P2S 0.6 su valymu",
+    "printer_extruder_id": [
+        "1",
+        "1",
+        "1"
+    ],
+    "printer_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "printer_settings_id": "P2S 0.6 su valymu",
+    "time_lapse_gcode": ";======== P2S timelapes gcode ==========\n;===== 2026/08/12 ====\n; SKIPPABLE_START\n; SKIPTYPE: timelapse\nM622.1 S1 ; for prev firware, default turned on\n\nM1002 judge_flag timelapse_record_flag\nM622 J1\n{if timelapse_type == 0} ; timelapse without wipe tower\n  {if !spiral_mode && !timelapse_inline_photo}\n      M400\n  {endif}\n  M971 S11 C10 O0 T0\n  M1004 S5 P1  ; external shutter\n{elsif timelapse_type == 1} ; timelapse with wipe tower\n  G150.3 ; move to garbage can\n  M400\n  M1004 S5 P1  ; external shutter\n  M400 P300\n  M971 S11 C10 O0\n  M400 P350\n  \n  G90\n  G1 Z{max_layer_z + 3.0} F1200\n  G1 Y247 F30000\n  G1 Y217 F18000\n{endif}\nM623\n; SKIPPABLE_END\n\n; ===== Periodinis antgalio valymas: maždaug kas 3 mm aukščio (P2S) =====\n; Įklijuoti Į PATĮ GALĄ: Printer settings (įjungti \"Advanced\") -> Machine gcode -> \"Time lapse G-code\"\n; Kitam intervalui abu skaičius 3 pakeisk, pvz. 5 = kas 5 mm.\n; Veikia tik \"By layer\" režime; \"By object\" ir \"Spiral vase\" režimuose tyčia išjungta (susidūrimo rizika).\n{if !spiral_mode && !timelapse_inline_photo && print_sequence == \"by layer\" && layer_z > 1 && ((layer_z + 0.001) - 3 * int((layer_z + 0.001) / 3)) < layer_height}\nM400\nG90\nG1 Z{max_layer_z + 3.0} F1200 ; pakelti virš aukščiausio atspausdinto taško\nG150.3 ; į šiukšlių angą (Bambu komanda iš P2S profilio)\nM400\nG150.1 F8000 ; nuvalyti antgalį (Bambu komanda iš P2S profilio)\nM400\nG90\nG1 Z{max_layer_z + 3.0} F1200\nG1 Y247 F30000 ; grįžimo kelias kaip Bambu laiko juostos kode\nG1 Y217 F18000\n{endif}\n; ===== valymo pabaiga =====\n; Po šio bloko Bambu Studio pats grąžina aukštį (G1 Z...) ir iš naujo nuvažiuoja į detalę.\n\n",
+    "version": "2.9.0.89"
+}

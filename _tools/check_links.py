@@ -7,6 +7,7 @@ Usage: python3 _tools/check_links.py
 import pathlib
 import re
 import sys
+from urllib.parse import unquote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
@@ -24,7 +25,7 @@ def main():
         for target in LINK.findall(text):
             if re.match(r"^[a-z]+:", target):
                 continue
-            if not (md.parent / target).exists():
+            if not (md.parent / unquote(target)).exists():
                 problems.append(f"{md.relative_to(ROOT)}: link -> {target}")
         for target in PATH.findall(text):
             if "YYYY" in target or target.rstrip("/").endswith(tuple(SKIP)):
