@@ -20,5 +20,6 @@ Bambu Lab **P2S** (enclosed CoreXY, Bambu Studio slicer, optional AMS). Nozzles:
 5. **Unknown filament?** Ask for brand + type, advise from general knowledge, and suggest adding it via stage 03 with `_templates/filament.md`.
 6. **Flag hardware conflicts.** Abrasive (CF/GF) needs a hardened nozzle; high-temp materials need the enclosure closed; TPU and the AMS don't mix well.
 7. **MakerWorld / downloaded `.3mf`:** see `_shared/printer/bambu-studio-keep-my-settings.md` before advising on profiles.
-8. **Keep it short.** A usable answer before printing, not an essay.
-9. **Report gaps.** If you hit a gap or contradiction, end with "Suggest adding … to `<file>`" so stage 03 can pick it up.
+8. **Owner's own designs** (OpenSCAD etc.): check them against the design rules in `_shared/print-types/functional.md` before giving settings.
+9. **Keep it short.** A usable answer before printing, not an essay.
+10. **Report gaps.** If you hit a gap or contradiction, end with "Suggest adding … to `<file>`" so stage 03 can pick it up.

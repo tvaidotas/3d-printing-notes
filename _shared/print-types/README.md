@@ -5,5 +5,5 @@ Filament-agnostic: combine with a filament file and a nozzle. Planned (build ste
 <!-- BEGIN GENERATED: run `python3 _tools/build_indexes.py`, do not edit by hand -->
 | File | Status | Summary |
 |---|---|---|
-| _none yet_ | | |
+| [`functional.md`](functional.md) | draft | Strength-first settings and design rules for load-bearing parts; includes owner's real failures |
 <!-- END GENERATED -->
