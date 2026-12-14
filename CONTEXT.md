@@ -26,7 +26,7 @@ Questions don't use the pipeline: answer from `_shared/` following `_shared/advi
 | Step | Content | State |
 |---|---|---|
 | 1 | Structure, templates, contracts | done |
-| 2 | Core knowledge: printer, nozzles, PLA/PETG, other filaments, print types | planned |
+| 2 | Core knowledge: printer, nozzles, PLA/PETG, other filaments, print types | partial (from owner conversations; PLA, calibration still stubs) |
 | 3 | Troubleshooting | planned |
 | 4 | Checklists | planned |
 
