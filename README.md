@@ -1,44 +1,24 @@
-# 3D Printing Knowledge Base
+# 3D Printing Notes
 
-A personal, AI-readable knowledge base for getting good prints on a **Bambu Lab P2S** with **0.4 mm and 0.6 mm nozzles**, mostly in **PLA and PETG**.
+A personal, AI-readable knowledge base for printing on a **Bambu Lab P2S** (0.4 / 0.6 mm nozzles, mainly PLA and PETG).
 
-The goal: before a print, hand an AI (Claude, ChatGPT, etc.) this repo plus "what I'm printing", and get back recommended settings, likely risks and a checklist.
+**AI agents: start at [`AGENTS.md`](AGENTS.md).**
 
-> **AI assistants: start with [`AI_GUIDE.md`](AI_GUIDE.md).**
+## How I use it
+1. **Ask a question**: point an AI at this repo and ask.
+2. **Check a print**: tell the AI "check a print: <model>, <filament>, <nozzle>". It follows [`01_check-print/`](01_check-print/CONTEXT.md) and gives settings, risks and a checklist.
+3. **Log the result**: after printing, "log the result of <run>" ([`02_log-result/`](02_log-result/CONTEXT.md)).
+4. **Learn**: now and then, "update knowledge from new logs" ([`03_update-knowledge/`](03_update-knowledge/CONTEXT.md)).
 
-## How to use it
-
-1. **Ask a question** – "Why is my PETG stringing?" → the AI reads `troubleshooting/` and `filaments/petg.md`.
-2. **Check a specific print** – give the AI the model (name/photo/description), filament and nozzle, using [`prompts/check-a-print.md`](prompts/check-a-print.md). It returns settings, risks and a pre-print checklist.
-3. **Log the result** – after a notable print, add a short entry in `print-log/`. Over time the AI can learn what works on *your* machine.
-
-## Folder map
-
-| Folder | What lives there |
+## Layout
+| Path | What |
 |---|---|
-| [`printer/`](printer/) | Bambu P2S facts, nozzle specifics (0.4 vs 0.6), calibration notes |
-| [`filaments/`](filaments/) | One file per filament type + `my-inventory.md` (spools you own) |
-| [`print-types/`](print-types/) | How to choose settings by goal: functional, visual, miniatures, large, fast, etc. |
-| [`troubleshooting/`](troubleshooting/) | One file per failure: symptoms → causes → fixes |
-| [`checklists/`](checklists/) | Pre-print and post-failure checklists |
-| [`prompts/`](prompts/) | Copy-paste prompts for asking an AI |
-| [`print-log/`](print-log/) | Your own print outcomes (what worked, what failed) |
+| `_shared/` | The knowledge: printer, filaments, print types, troubleshooting, checklists |
+| `01_check-print/`, `02_log-result/`, `03_update-knowledge/` | One folder per step of a print; results under `output/` |
+| `_templates/` | Copy these to add a filament, problem, print type, or run |
+| `_tools/` | Scripts: rebuild catalogs, check links |
 
-Each folder has its own `README.md` explaining what belongs there, and most have a `_TEMPLATE.md` for adding new entries.
+## Using an AI without repo access (ChatGPT, phone, etc.)
+Paste this, plus the files it asks for:
 
-## Adding knowledge
-
-- **New filament?** Copy `filaments/_TEMPLATE.md` → `filaments/<material>.md` (e.g. `tpu-95a.md`) and add it to `filaments/my-inventory.md`.
-- **New problem?** Copy `troubleshooting/_TEMPLATE.md`.
-- **Learned something?** Add a `print-log/` entry; if it's a general rule, also update the relevant filament / troubleshooting file.
-
-Keep every file in the same format (frontmatter + fixed headings). That consistency is what makes it easy for an AI to read.
-
-## Status
-
-| Step | Content | State |
-|---|---|---|
-| 1 | Repo structure, templates, AI guide | ✅ done |
-| 2 | Core knowledge: printer, nozzles, PLA/PETG, other filaments, print types | ⏳ planned |
-| 3 | Troubleshooting guide | ⏳ planned |
-| 4 | Pre-print checklist + prompt templates | ⏳ planned |
+> You are advising on a 3D print on a Bambu Lab P2S. Follow the rules in `_shared/advice-rules.md` (pasted below). The print: model `<name/link/photo>`, filament `<brand + type>`, nozzle `<0.4/0.6>`, goal `<strength/looks/speed>`. Answer in the format from `_templates/print-check.md`.
