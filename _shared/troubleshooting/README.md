@@ -8,4 +8,5 @@ Planned (build step 3): stringing, warping, bed adhesion, first layer, under/ove
 | File | Status | Summary | Symptoms |
 |---|---|---|---|
 | [`petg-sticks-to-nozzle.md`](petg-sticks-to-nozzle.md) | draft | Blobs on the nozzle, dragging over walls; how to clean safely and prevent it | "plastic stuck on nozzle", "blob on hotend", "nozzle drags on print", "burnt bits on print", "string at start of print" |
+| [`zits-blobs-scratches.md`](zits-blobs-scratches.md) | draft | Bumps and lumps on walls, scratch lines across surfaces, rough line in inner corners, even when printing slow | "blobs on walls", "zits", "bumps on surface", "scratches on print", "rough seam", "messy inner corner", "bad quality even slow", "nelygus pavirsius" |
 <!-- END GENERATED -->
